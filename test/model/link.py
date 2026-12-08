@@ -104,9 +104,9 @@ def insert_alignment_characters(frames_per_multiframe, scrambled, lanes):
             last_frame_of_multiframe = ((n+1)%frames_per_multiframe == 0)
 
             if scrambled:
-                if (dn == control_characters["A"]) & last_frame_of_multiframe:
+                if dn == control_characters["A"] and last_frame_of_multiframe:
                     dn = Control(dn)
-                if (dn == control_characters["F"]) & ~last_frame_of_multiframe:
+                if dn == control_characters["F"] and not last_frame_of_multiframe:
                     dn = Control(dn)
             else:
                 raise NotImplementedError
